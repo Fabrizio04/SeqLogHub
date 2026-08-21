@@ -11,6 +11,7 @@ SeqLogHub/
 ├── PythonBatchService/        # Script Python con seqlog e gestione multi-modulo
 ├── docker-compose.yml         # Configurazione Docker Compose per avviare Seq con volume dati
 ├── SeqLogHub.slnx             # Soluzione unificata di Visual Studio (.NET 9/10+)
+├── assets/
 ├── .gitignore
 ├── .gitattributes
 └── README.md
@@ -22,6 +23,13 @@ SeqLogHub/
 - **Containerization:** Docker & Docker Compose
 - **.NET (C#):** Serilog (`Serilog.Sinks.Seq`, `Serilog.Extensions.Hosting`, `Serilog.Enrichers.Process`), Native AOT
 - **Python:** `seqlog`, `logging`
+
+## 📋 Prerequisiti
+
+Prima di iniziare, assicurati di avere installato:
+- **[Docker Desktop](https://www.docker.com/)** (con Docker Compose attivo)
+- **[.NET 10 SDK](https://dotnet.microsoft.com/)** (o .NET 9+)
+- **[Python 3.10+](https://www.python.org/)**
 
 ## ⚡ Configurazione e Avvio Rapido
 
@@ -85,4 +93,4 @@ dotnet run
 
 ## 🖼️ Screenshot esempio
 
-<img src="https://github.com/user-attachments/assets/69d01791-22e6-479c-9fc2-652afab11637" />
+![Seq Dashboard](./assets/seq-dashboard.png)

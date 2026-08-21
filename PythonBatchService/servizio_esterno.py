@@ -7,6 +7,6 @@ def elabora_dati_secondari():
     logger.info("Avvio elaborazione dal modulo secondario")
     
     for i in range(1, 3):
-        logger.debug("Elaborazione sotto-task %s", i)
+        logger.debug(f"Elaborazione sotto-task {i}")
         
     logger.warning("Completato con piccoli avvisi di performance")

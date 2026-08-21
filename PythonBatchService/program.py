@@ -1,9 +1,13 @@
 import time
 import seqlog
 import logging
+import threading
+from pathlib import Path
 
 # Importiamo la funzione dal nostro modulo personalizzato
 from servizio_esterno import elabora_dati_secondari
+
+from pathlib import Path
 
 # 1. Silenziamo i log di rete interni
 logging.getLogger("urllib3").setLevel(logging.WARNING)
@@ -20,8 +24,10 @@ seqlog.log_to_seq(
 
 # 3. Proprietà globali
 seqlog.set_global_log_properties(
-    Application="PythonBatchService",
-    Environment="Development"
+    Application=Path(__file__).resolve().parent.name,
+    Environment="Development",
+    ThreadId=lambda: threading.get_ident(),
+    ThreadName=lambda: threading.current_thread().name
 )
 
 # __name__ qui valdrà "__main__" o "program"
@@ -35,7 +41,7 @@ logger.info("Avvio dello script per la lavorazione dati")
 logger.warning("Attenzione, la connessione al database secondario è lenta")
 
 for i in range(1, 4):
-    logger.debug("Elaborazione record %s di 3", i, extra={"RecordId": i})
+    logger.debug(f"Elaborazione record {i} di 3")
     time.sleep(0.3)
 
 try:
