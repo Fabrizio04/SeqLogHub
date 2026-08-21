@@ -80,3 +80,9 @@ dotnet run
 - **Compatibilità Native AOT:** Utilizzo di proprietà di sistema e tipi primitivi ottimizzati per la compilazione AOT in .NET.
 - **Prevenzione Loop Log HTTP in Python:** Isolamento e silenziamento dei logger interni di rete (`urllib3`, `requests`) per evitare loop ricorsivi di invio log.
 - **Gestione Multi-Modulo Python:** Mappatura automatica dei moduli Python nel `SourceContext` (`LoggerName`) tramite `logging.getLogger(__name__)`.
+
+---
+
+## 🖼️ Screenshot esempio
+
+<img src="https://github.com/user-attachments/assets/69d01791-22e6-479c-9fc2-652afab11637" />
