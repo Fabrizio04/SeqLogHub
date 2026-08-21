@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ConsoleTradizionale/ConsoleTradizionale.csproj" />
+  <Project Path="ConsoleWorkerHost/ConsoleWorkerHost.csproj" />
+</Solution>
