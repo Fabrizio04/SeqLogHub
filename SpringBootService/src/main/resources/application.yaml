@@ -1,0 +1,11 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: SpringBootService
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+    <springProperty scope="context" name="appName" source="spring.application.name" defaultValue="SpringBootService"/>
+    <springProperty scope="context" name="activeProfile" source="spring.profiles.active" defaultValue="Development"/>
+
+    <appender name="SEQ" class="it.fabry.springbootservice.logging.SeqLogbackAppender">
+        <serverUrl>http://localhost:5341</serverUrl>
+        <apiKey>${SEQ_API_KEY:INSERISCI_LA_TUA_API_KEY}</apiKey>
+        <application>${appName}</application>
+        <environment>${activeProfile}</environment>
+    </appender>
+
+    <!-- Invia a Seq SOLO i log del tuo package -->
+    <logger name="it.fabry.springbootservice" level="INFO" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="SEQ"/>
+    </logger>
+
+    <!-- Tutto il resto (Spring, Tomcat, OpenAPI) va solo in console -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>
